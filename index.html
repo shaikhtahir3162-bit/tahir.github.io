@@ -8,8 +8,8 @@
     <style>
         :root {
             --bg-deep: #05070e;
-            --bg-card: rgba(15, 23, 42, 0.65);
-            --bg-card-hover: rgba(22, 32, 58, 0.75);
+            --bg-card: rgba(15, 23, 42, 0.72);
+            --bg-card-hover: rgba(22, 32, 58, 0.85);
             --accent-purple: #9d4dff;
             --accent-cyan: #00f2fe;
             --accent-green: #4ade80;
@@ -18,7 +18,7 @@
             --text-primary: #f8fafc;
             --text-muted: #94a3b8;
             --border-glass: rgba(255, 255, 255, 0.1);
-            --border-glow: rgba(0, 242, 254, 0.4);
+            --border-glow: rgba(0, 242, 254, 0.45);
             --neon-glow: rgba(157, 77, 255, 0.25);
         }
 
@@ -54,7 +54,6 @@
             pointer-events: none;
         }
 
-        /* Ambient Nebula Glow Overlay */
         .nebula-overlay {
             position: fixed;
             top: 0;
@@ -64,15 +63,15 @@
             background: 
                 radial-gradient(circle at 20% 20%, rgba(157, 77, 255, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(5, 7, 14, 0.4) 0%, rgba(5, 7, 14, 0.85) 100%);
+                radial-gradient(circle at 50% 50%, rgba(5, 7, 14, 0.4) 0%, rgba(5, 7, 14, 0.88) 100%);
             z-index: -1;
             pointer-events: none;
         }
 
-        /* 🛸 Hero Header */
+        /* Hero Header */
         header {
             position: relative;
-            padding: 110px 20px 80px 20px;
+            padding: 100px 20px 70px 20px;
             text-align: center;
         }
 
@@ -117,29 +116,28 @@
         }
 
         header h1 {
-            font-size: 4rem;
+            font-size: 3.75rem;
             font-weight: 900;
             letter-spacing: -0.05em;
             background: linear-gradient(135deg, #ffffff 20%, #c084fc 60%, #67e8f9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             text-shadow: 0 10px 30px rgba(157, 77, 255, 0.2);
         }
 
         header p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
             max-width: 680px;
-            margin: 0 auto 36px auto;
+            margin: 0 auto 34px auto;
             line-height: 1.7;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
         }
 
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            padding: 15px 34px;
+            padding: 14px 32px;
             background: linear-gradient(135deg, var(--accent-purple), #6366f1);
             color: #ffffff;
             text-decoration: none;
@@ -148,106 +146,90 @@
             letter-spacing: 0.02em;
             border-radius: 14px;
             box-shadow: 0 0 30px var(--neon-glow), 0 10px 20px rgba(0, 0, 0, 0.4);
-            transition: all 0.25s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 0 45px rgba(157, 77, 255, 0.5), 0 15px 30px rgba(0, 0, 0, 0.6);
-            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 0 45px rgba(157, 77, 255, 0.5);
         }
 
-        /* 🌌 Section Container */
+        /* Portfolio Section */
         section {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 70px 24px;
+            padding: 60px 24px;
             position: relative;
             z-index: 2;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 2.35rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             text-align: center;
-            margin-bottom: 56px;
+            margin-bottom: 50px;
             background: linear-gradient(135deg, #ffffff, #cbd5e1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* 💎 3D PERSPECTIVE APP GRID */
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 36px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
             perspective: 1200px;
         }
 
-        .card-3d-wrapper {
-            position: relative;
-            transform-style: preserve-3d;
-            perspective: 1000px;
+        /* 🔄 Single Horizontal Spin Animation */
+        @keyframes singleHorizontalSpin {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
         }
 
         .app-card {
             background: var(--bg-card);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid var(--border-glass);
             border-radius: 28px;
-            padding: 34px;
+            padding: 32px;
             display: flex;
             flex-direction: column;
-            transform-style: preserve-3d;
-            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            will-change: transform;
-            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             position: relative;
+            cursor: pointer;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            will-change: transform;
         }
 
         .app-card:hover {
             border-color: var(--border-glow);
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.7), 
-                0 0 35px rgba(0, 242, 254, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 242, 254, 0.25);
         }
 
-        .card-glare {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            border-radius: 28px;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.12) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 10;
-        }
-
-        .card-3d-wrapper:hover .card-glare {
-            opacity: 1;
+        .app-card.spin-horizontal-once {
+            animation: singleHorizontalSpin 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
         }
 
         .card-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 22px;
-            transform: translateZ(35px);
-            transition: transform 0.2s ease;
+            margin-bottom: 20px;
         }
 
         .app-icon {
             background: rgba(255, 255, 255, 0.05);
-            width: 72px;
-            height: 72px;
+            width: 68px;
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -255,9 +237,7 @@
             border: 1px solid rgba(255, 255, 255, 0.16);
             overflow: hidden;
             flex-shrink: 0;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transform: translateZ(50px);
-            transition: transform 0.2s ease;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
         }
 
         .app-icon img {
@@ -273,7 +253,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
+            font-size: 2rem;
         }
 
         .tech-pill {
@@ -287,58 +267,51 @@
             border-radius: 99px;
             border: 1px solid rgba(0, 242, 254, 0.3);
             box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
-            transform: translateZ(35px);
         }
 
         .tech-pill.green-pill {
             color: var(--accent-green);
             background: rgba(74, 222, 128, 0.1);
             border-color: rgba(74, 222, 128, 0.3);
-            box-shadow: 0 0 15px rgba(74, 222, 128, 0.15);
         }
 
         .tech-pill.wood-pill {
             color: var(--accent-wood);
             background: rgba(245, 158, 11, 0.12);
             border-color: rgba(245, 158, 11, 0.35);
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
         }
 
         .tech-pill.audio-pill {
             color: var(--accent-audio);
             background: rgba(56, 189, 248, 0.12);
             border-color: rgba(56, 189, 248, 0.35);
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.18);
         }
 
         .app-card h3 {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 12px;
             letter-spacing: -0.02em;
             color: #ffffff;
-            transform: translateZ(30px);
         }
 
         .app-card p {
             color: var(--text-muted);
             font-size: 0.95rem;
             line-height: 1.65;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             flex-grow: 1;
-            transform: translateZ(20px);
         }
 
         .feature-list {
             list-style: none;
-            margin-bottom: 28px;
-            transform: translateZ(25px);
+            margin-bottom: 26px;
         }
 
         .feature-list li {
             font-size: 0.88rem;
             color: #cbd5e1;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
         }
@@ -350,31 +323,35 @@
             font-size: 0.85rem;
         }
 
+        /* Direct Unobstructed Clickable Buttons */
         .card-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
             margin-top: auto;
-            transform: translateZ(40px);
+            position: relative;
+            z-index: 10;
         }
 
         .btn-secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.05);
             color: var(--text-primary);
             text-decoration: none;
             font-size: 0.88rem;
             font-weight: 600;
             border-radius: 12px;
             border: 1px solid var(--border-glass);
-            transition: all 0.2s ease;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            pointer-events: auto;
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             border-color: rgba(255, 255, 255, 0.3);
             transform: translateY(-2px);
         }
@@ -383,15 +360,17 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 16px;
-            background: linear-gradient(135deg, rgba(157, 77, 255, 0.3), rgba(0, 242, 254, 0.2));
+            padding: 12px 14px;
+            background: linear-gradient(135deg, rgba(157, 77, 255, 0.35), rgba(0, 242, 254, 0.25));
             color: #ffffff;
             text-decoration: none;
             font-size: 0.88rem;
             font-weight: 600;
             border-radius: 12px;
-            border: 1px solid rgba(157, 77, 255, 0.4);
-            transition: all 0.2s ease;
+            border: 1px solid rgba(157, 77, 255, 0.45);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            pointer-events: auto;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
@@ -401,16 +380,16 @@
             transform: translateY(-2px);
         }
 
-        /* 🛸 Studio Profile Section */
+        /* Studio Profile */
         .studio-profile {
             background: var(--bg-card);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid var(--border-glass);
             border-radius: 32px;
-            padding: 56px;
+            padding: 50px;
             margin-top: 40px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
             position: relative;
         }
 
@@ -481,7 +460,7 @@
             text-decoration: none;
             font-size: 1.15rem;
             font-weight: 600;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
         }
 
         .contact-method a:hover {
@@ -491,7 +470,7 @@
 
         footer {
             border-top: 1px solid var(--border-glass);
-            background-color: rgba(5, 7, 14, 0.8);
+            background-color: rgba(5, 7, 14, 0.85);
             backdrop-filter: blur(12px);
             padding: 40px 20px;
             text-align: center;
@@ -531,14 +510,14 @@
                 grid-template-columns: 1fr;
             }
             .studio-profile {
-                padding: 28px;
+                padding: 26px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- 🌌 Live Warp-Speed Galaxy Canvas -->
+    <!-- 🌌 Warp-Speed Cosmic Canvas -->
     <canvas id="galaxy-canvas"></canvas>
     <div class="nebula-overlay"></div>
 
@@ -560,299 +539,269 @@
             
             <div class="app-grid">
 
-                <!-- 1. Media Tools (NEW RELEASE) -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35);">
-                                <img src="media-tools-icon.png" alt="Media Tools Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 18V5l12-2v13"></path>
-                                        <circle cx="6" cy="18" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
-                                        <circle cx="18" cy="16" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
-                                        <path d="M2 12h3M2 8h2M2 16h2"></path>
-                                    </svg>
-                                </div>
+                <!-- 1. Media Tools -->
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35);">
+                            <img src="media-tools-icon.png" alt="Media Tools Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18V5l12-2v13"></path>
+                                    <circle cx="6" cy="18" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
+                                    <circle cx="18" cy="16" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
+                                    <path d="M2 12h3M2 8h2M2 16h2"></path>
+                                </svg>
                             </div>
-                            <span class="tech-pill audio-pill">Audio & Video DSP</span>
                         </div>
-                        <h3>Media Tools</h3>
-                        <p>Complete on-device audio studio and video extraction engine with waveform trimming, lossless MP3/FLAC conversion, and zero cloud uploads.</p>
-                        <ul class="feature-list">
-                            <li>100% Offline Video to Audio Extraction</li>
-                            <li>Millisecond Waveform Trimmer & Merger</li>
-                            <li>Volume Booster, Silence Stripper & Tag Editor</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.mediatools" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="media-tools-privacy.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill audio-pill">Audio & Video DSP</span>
+                    </div>
+                    <h3>Media Tools</h3>
+                    <p>Complete on-device audio studio and video extraction engine with waveform trimming, lossless MP3/FLAC conversion, and zero cloud uploads.</p>
+                    <ul class="feature-list">
+                        <li>100% Offline Video to Audio Extraction</li>
+                        <li>Millisecond Waveform Trimmer & Merger</li>
+                        <li>Volume Booster, Silence Stripper & Tag Editor</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.mediatools" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="media-tools-privacy.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 2. Hearthwood Blocks -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon" style="background: #1c1109; border-color: rgba(245, 158, 11, 0.35);">
-                                <img src="hearthwood-blocks-icon.png" alt="Hearthwood Blocks Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">
-                                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect width="100" height="100" rx="18" fill="#2d170c"/>
-                                        <rect x="30" y="10" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="30" y="32" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="30" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="52" y="54" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="30" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
-                                        <rect x="52" y="76" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="74" y="76" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="8" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
-                                        <rect x="8" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
-                                    </svg>
-                                </div>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon" style="background: #1c1109; border-color: rgba(245, 158, 11, 0.35);">
+                            <img src="hearthwood-blocks-icon.png" alt="Hearthwood Blocks Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100" height="100" rx="18" fill="#2d170c"/>
+                                    <rect x="30" y="10" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="30" y="32" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="30" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="52" y="54" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="30" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
+                                    <rect x="52" y="76" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="74" y="76" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="8" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                    <rect x="8" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
+                                </svg>
                             </div>
-                            <span class="tech-pill wood-pill">Wooden Puzzle Game</span>
                         </div>
-                        <h3>Hearthwood Blocks</h3>
-                        <p>Tranquil offline wooden block puzzle featuring spatial grid logic, tactile haptics, multiple game modes, and complete on-device progress privacy.</p>
-                        <ul class="feature-list">
-                            <li>100% Offline-First Classic, Tactic & Bomb Modes</li>
-                            <li>Zero Accounts, Registration or Cross-App Tracking</li>
-                            <li>Instant One-Tap On-Device Data Reset Option</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.hearthwoodblocks" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="hearthwood-blocks-privacy.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill wood-pill">Wooden Puzzle Game</span>
+                    </div>
+                    <h3>Hearthwood Blocks</h3>
+                    <p>Tranquil offline wooden block puzzle featuring spatial grid logic, tactile haptics, multiple game modes, and complete on-device progress privacy.</p>
+                    <ul class="feature-list">
+                        <li>100% Offline-First Classic, Tactic & Bomb Modes</li>
+                        <li>Zero Accounts, Registration or Cross-App Tracking</li>
+                        <li>Instant One-Tap On-Device Data Reset Option</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.hearthwoodblocks" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="hearthwood-blocks-privacy.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 3. Lite Video Compress & Upscale -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon" style="background: rgba(74, 222, 128, 0.05); border-color: rgba(74, 222, 128, 0.25);">
-                                <img src="lite-video-compress-icon.png" alt="Lite Video Compress and Upscale Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="2" y="4" width="20" height="16" rx="4"></rect>
-                                        <path d="m10 9 5 3-5 3V9z" fill="rgba(74, 222, 128, 0.25)"></path>
-                                        <path d="M4 2v4M20 2v4M4 18v4M20 18v4"></path>
-                                    </svg>
-                                </div>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon" style="background: rgba(74, 222, 128, 0.05); border-color: rgba(74, 222, 128, 0.25);">
+                            <img src="lite-video-compress-icon.png" alt="Lite Video Compress and Upscale Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="4"></rect>
+                                    <path d="m10 9 5 3-5 3V9z" fill="rgba(74, 222, 128, 0.25)"></path>
+                                    <path d="M4 2v4M20 2v4M4 18v4M20 18v4"></path>
+                                </svg>
                             </div>
-                            <span class="tech-pill green-pill">Hardware AI Engine</span>
                         </div>
-                        <h3>Lite Video Compress & Upscale</h3>
-                        <p>On-device neural super-resolution upscaler and hardware video compression utility with zero cloud uploads and direct target-size quantization.</p>
-                        <ul class="feature-list">
-                            <li>100% Local CPU, GPU & NPU Neural Acceleration</li>
-                            <li>Zero Server Uploads & No Cloud Video Storage</li>
-                            <li>Isolated Scoped Storage & One-Tap Cache Wipe</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.litevideocompressandupscale" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="lite-video-compress-and-upscale-privacy.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill green-pill">Hardware AI Engine</span>
+                    </div>
+                    <h3>Lite Video Compress & Upscale</h3>
+                    <p>On-device neural super-resolution upscaler and hardware video compression utility with zero cloud uploads and direct target-size quantization.</p>
+                    <ul class="feature-list">
+                        <li>100% Local CPU, GPU & NPU Neural Acceleration</li>
+                        <li>Zero Server Uploads & No Cloud Video Storage</li>
+                        <li>Isolated Scoped Storage & One-Tap Cache Wipe</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.litevideocompressandupscale" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="lite-video-compress-and-upscale-privacy.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 4. WeatherGlow -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="weatherglow-icon.png" alt="WeatherGlow Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
-                                        <path d="M16 3.5V1.5M20.5 5.5L22 4M22.5 10H20.5M11.5 5.5L10 4" stroke="#9d4dff" stroke-width="2" stroke-linecap="round"/>
-                                        <circle cx="16" cy="10" r="3.8" stroke="#9d4dff" stroke-width="2" fill="rgba(157, 77, 255, 0.25)"/>
-                                        <path d="M6.5 19H17a4 4 0 0 0 1.3-7.8 5 5 0 0 0-9.6-1.7A4.2 4.2 0 0 0 4 13.5 4 4 0 0 0 6.5 19Z" fill="rgba(0, 242, 254, 0.15)" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="weatherglow-icon.png" alt="WeatherGlow Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 3.5V1.5M20.5 5.5L22 4M22.5 10H20.5M11.5 5.5L10 4" stroke="#9d4dff" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="16" cy="10" r="3.8" stroke="#9d4dff" stroke-width="2" fill="rgba(157, 77, 255, 0.25)"/>
+                                    <path d="M6.5 19H17a4 4 0 0 0 1.3-7.8 5 5 0 0 0-9.6-1.7A4.2 4.2 0 0 0 4 13.5 4 4 0 0 0 6.5 19Z" fill="rgba(0, 242, 254, 0.15)" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
-                            <span class="tech-pill">Live Weather & AQI</span>
                         </div>
-                        <h3>WeatherGlow</h3>
-                        <p>Minimalist atmospheric tracker featuring transparent glass widgets, dynamic neon accents, real-time AQI, and zero continuous background location polling.</p>
-                        <ul class="feature-list">
-                            <li>Transparent Glass & Neon Clock Widgets</li>
-                            <li>OpenWeather Localized Forecast Engine</li>
-                            <li>On-Demand GPS & Zero Background Tracking</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.weatherglow" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="weatherglow-privacy.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Live Weather & AQI</span>
+                    </div>
+                    <h3>WeatherGlow</h3>
+                    <p>Minimalist atmospheric tracker featuring transparent glass widgets, dynamic neon accents, real-time AQI, and zero continuous background location polling.</p>
+                    <ul class="feature-list">
+                        <li>Transparent Glass & Neon Clock Widgets</li>
+                        <li>OpenWeather Localized Forecast Engine</li>
+                        <li>On-Demand GPS & Zero Background Tracking</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.weatherglow" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="weatherglow-privacy.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 5. Multi QR Scanner & Generator -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="multi-qr-scanner-icon.png" alt="Multi QR Scanner Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
-                                        <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
-                                        <rect x="3" y="15" width="6" height="6" rx="1.5"></rect>
-                                        <path d="M15 15h2v2h-2zM19 15h2v6h-2zM15 19h2v2h-2zM10 3v4M3 10h4M10 10h4v4h-4zM14 7h3M7 14v3"></path>
-                                    </svg>
-                                </div>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="multi-qr-scanner-icon.png" alt="Multi QR Scanner Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
+                                    <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
+                                    <rect x="3" y="15" width="6" height="6" rx="1.5"></rect>
+                                    <path d="M15 15h2v2h-2zM19 15h2v6h-2zM15 19h2v2h-2zM10 3v4M3 10h4M10 10h4v4h-4zM14 7h3M7 14v3"></path>
+                                </svg>
                             </div>
-                            <span class="tech-pill">Scanner & Tool</span>
                         </div>
-                        <h3>Multi QR Scanner & Generator</h3>
-                        <p>High-speed offline scanning engine and custom QR/barcode generator supporting batch operations, Wi-Fi decoding, and local history export.</p>
-                        <ul class="feature-list">
-                            <li>Instant Camera & Gallery Decoding</li>
-                            <li>Custom QR Code & Multi-Format Barcode Engine</li>
-                            <li>Isolated Local Scan History & CSV Export</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.multiqrscanner" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="multi-qr-scanner.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Scanner & Tool</span>
+                    </div>
+                    <h3>Multi QR Scanner & Generator</h3>
+                    <p>High-speed offline scanning engine and custom QR/barcode generator supporting batch operations, Wi-Fi decoding, and local history export.</p>
+                    <ul class="feature-list">
+                        <li>Instant Camera & Gallery Decoding</li>
+                        <li>Custom QR Code & Multi-Format Barcode Engine</li>
+                        <li>Isolated Local Scan History & CSV Export</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.multiqrscanner" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="multi-qr-scanner.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 6. VX Player -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="vx-player-icon.png" alt="VX Player Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">🎬</div>
-                            </div>
-                            <span class="tech-pill">Offline Media</span>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="vx-player-icon.png" alt="VX Player Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">🎬</div>
                         </div>
-                        <h3>VX Player</h3>
-                        <p>Offline-first local media engine featuring an isolated Private Vault with hardware biometrics and zero internet permission declarations.</p>
-                        <ul class="feature-list">
-                            <li>Zero INTERNET Permission Architecture</li>
-                            <li>Hardware Biometric & Salted PIN Vault</li>
-                            <li>Room Database Media Index & Incognito Mode</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.vxplayer" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="vx-player.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Offline Media</span>
+                    </div>
+                    <h3>VX Player</h3>
+                    <p>Offline-first local media engine featuring an isolated Private Vault with hardware biometrics and zero internet permission declarations.</p>
+                    <ul class="feature-list">
+                        <li>Zero INTERNET Permission Architecture</li>
+                        <li>Hardware Biometric & Salted PIN Vault</li>
+                        <li>Room Database Media Index & Incognito Mode</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.vxplayer" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="vx-player.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 7. TTS Expert -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="tts-expert-icon.png" alt="TTS Expert Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">🎤</div>
-                            </div>
-                            <span class="tech-pill">Audio Engine</span>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="tts-expert-icon.png" alt="TTS Expert Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">🎤</div>
                         </div>
-                        <h3>TTS Expert</h3>
-                        <p>Production text-to-speech audio synthesis utility supporting rapid offline voice rendering, file extraction, and zero external telemetry.</p>
-                        <ul class="feature-list">
-                            <li>Offline Neural Voice Generation Pipelines</li>
-                            <li>Native High-Fidelity Audio WAV File Export</li>
-                            <li>Isolated Device Processing Subsystems</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.ttsexpert" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="tts-expert.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Audio Engine</span>
+                    </div>
+                    <h3>TTS Expert</h3>
+                    <p>Production text-to-speech audio synthesis utility supporting rapid offline voice rendering, file extraction, and zero external telemetry.</p>
+                    <ul class="feature-list">
+                        <li>Offline Neural Voice Generation Pipelines</li>
+                        <li>Native High-Fidelity Audio WAV File Export</li>
+                        <li>Isolated Device Processing Subsystems</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.ttsexpert" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="tts-expert.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 8. Lite Photo Compressor -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="lite-photo-compressor-icon.png" alt="Lite Photo Compressor Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">📸</div>
-                            </div>
-                            <span class="tech-pill">Media Pipeline</span>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="lite-photo-compressor-icon.png" alt="Lite Photo Compressor Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">📸</div>
                         </div>
-                        <h3>Lite Photo Compressor</h3>
-                        <p>Precise KB-targeted image quantization tool designed to instantly reduce large device images down to target requirements for web forms.</p>
-                        <ul class="feature-list">
-                            <li>Exact 20KB/50KB/100KB Size Matching</li>
-                            <li>0.01f Neon Hardware Brightness Management</li>
-                            <li>Local Scoped Batch Processing Pipeline</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.litecompressor" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="lite-photo-compressor.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Media Pipeline</span>
+                    </div>
+                    <h3>Lite Photo Compressor</h3>
+                    <p>Precise KB-targeted image quantization tool designed to instantly reduce large device images down to target requirements for web forms.</p>
+                    <ul class="feature-list">
+                        <li>Exact 20KB/50KB/100KB Size Matching</li>
+                        <li>0.01f Neon Hardware Brightness Management</li>
+                        <li>Local Scoped Batch Processing Pipeline</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.litecompressor" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="lite-photo-compressor.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 9. FallGuard -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="fallguard-icon.png" alt="FallGuard Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">🛡️</div>
-                            </div>
-                            <span class="tech-pill">Sensor Fusion</span>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="fallguard-icon.png" alt="FallGuard Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">🛡️</div>
                         </div>
-                        <h3>FallGuard</h3>
-                        <p>Automated real-time safety system utilizing high-precision accelerometer tracking loops to identify accidents without human dependency.</p>
-                        <ul class="feature-list">
-                            <li>Persistent Foreground Safety Service</li>
-                            <li>5-Minute Loop Emergency SMS Automation</li>
-                            <li>Fail-Safe GPS Coordinate Broadcasts</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.tahir.fallguard" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="fallguard.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Sensor Fusion</span>
+                    </div>
+                    <h3>FallGuard</h3>
+                    <p>Automated real-time safety system utilizing high-precision accelerometer tracking loops to identify accidents without human dependency.</p>
+                    <ul class="feature-list">
+                        <li>Persistent Foreground Safety Service</li>
+                        <li>5-Minute Loop Emergency SMS Automation</li>
+                        <li>Fail-Safe GPS Coordinate Broadcasts</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.tahir.fallguard" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="fallguard.html">Privacy Policy</a>
                     </div>
                 </div>
 
                 <!-- 10. SCI-CAL -->
-                <div class="card-3d-wrapper">
-                    <div class="app-card">
-                        <div class="card-glare"></div>
-                        <div class="card-meta">
-                            <div class="app-icon">
-                                <img src="sci-cal-icon.png" alt="SCI-CAL Calculator Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none;">🧮</div>
-                            </div>
-                            <span class="tech-pill">Material 3 UI</span>
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon">
+                            <img src="sci-cal-icon.png" alt="SCI-CAL Calculator Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">🧮</div>
                         </div>
-                        <h3>SCI-CAL Calculator</h3>
-                        <p>Comprehensive multi-calculator engine and 35+ structural unit converter featuring custom adaptive stacking logic.</p>
-                        <ul class="feature-list">
-                            <li>60sp to 100sp Dynamic Font Scaling Engine</li>
-                            <li>Room DB Isolated Expression Logging</li>
-                            <li>Compact Ergonomic System Layout</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.tahir.scical" target="_blank">Google Play</a>
-                            <a class="btn-action-primary" href="sci-cal.html">Privacy Policy</a>
-                        </div>
+                        <span class="tech-pill">Material 3 UI</span>
+                    </div>
+                    <h3>SCI-CAL Calculator</h3>
+                    <p>Comprehensive multi-calculator engine and 35+ structural unit converter featuring custom adaptive stacking logic.</p>
+                    <ul class="feature-list">
+                        <li>60sp to 100sp Dynamic Font Scaling Engine</li>
+                        <li>Room DB Isolated Expression Logging</li>
+                        <li>Compact Ergonomic System Layout</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.tahir.scical" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="sci-cal.html">Privacy Policy</a>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- 🛸 Studio Profile & Manifesto -->
+        <!-- Studio Profile & Manifesto -->
         <section id="about">
             <div class="studio-profile">
                 <div class="profile-layout">
@@ -879,7 +828,7 @@
                         </div>
                         <div class="contact-method">
                             <span>Source Code Repositories</span>
-                            <a href="https://github.com/shaikhtahir3162-bit" target="_blank">github.com/shaikhtahir3162-bit</a>
+                            <a href="https://github.com/shaikhtahir3162-bit" target="_blank" rel="noopener noreferrer">github.com/shaikhtahir3162-bit</a>
                         </div>
                     </div>
                 </div>
@@ -891,7 +840,6 @@
         <p>© 2026 Neuron TS Labs. All rights reserved. Built for high-efficiency mobile environments.</p>
     </footer>
 
-    <!-- 🌌 Galaxy Warp Animation & 3D Interactive Tilt Scripts -->
     <script>
         /* 1. ENDLESS LIGHT-SPEED GALAXY WARP CANVAS */
         const canvas = document.getElementById('galaxy-canvas');
@@ -905,7 +853,7 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const STAR_COUNT = 550;
+        const STAR_COUNT = 500;
         const SPEED = 16;
         const stars = [];
 
@@ -980,32 +928,22 @@
 
         animateGalaxy();
 
-        /* 2. REAL-TIME 3D CARD TILT & HOLOGRAPHIC LIGHT GLARE */
-        const wrappers = document.querySelectorAll('.card-3d-wrapper');
+        /* 2. TOUCH / CLICK SINGLE HORIZONTAL SPIN CONTROLLER */
+        document.querySelectorAll('.app-card').forEach(card => {
+            // Trigger rotation only when tapping the card body, NOT when clicking links/buttons
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a') || e.target.closest('.card-actions')) {
+                    return; // Allow links to navigate immediately
+                }
 
-        wrappers.forEach(wrapper => {
-            const card = wrapper.querySelector('.app-card');
-            const glare = wrapper.querySelector('.card-glare');
-
-            wrapper.addEventListener('mousemove', e => {
-                const rect = wrapper.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-
-                const rotateX = ((y - centerY) / centerY) * -16;
-                const rotateY = ((x - centerX) / centerX) * 16;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-
-                glare.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
-                glare.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                if (!card.classList.contains('spin-horizontal-once')) {
+                    card.classList.add('spin-horizontal-once');
+                }
             });
 
-            wrapper.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            // Remove class after animation finishes so it can be triggered on the next tap
+            card.addEventListener('animationend', () => {
+                card.classList.remove('spin-horizontal-once');
             });
         });
     </script>
