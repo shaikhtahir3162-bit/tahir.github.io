@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Tools Privacy Policy | NEURON TS LABS</title>
+    <meta name="description" content="Official enterprise privacy policy and on-device audio/video processing governance for Media Tools Android application.">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-surface: #111827;
+            --bg-surface-elevated: #1f2937;
+            --accent-purple: #9d4dff;
+            --accent-cyan: #00f2fe;
+            --accent-audio: #38bdf8;
+            --text-primary: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-glow: rgba(56, 189, 248, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px;
+        }
+
+        .nav-bar {
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 20px;
+        }
+
+        .nav-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .doc-header {
+            max-width: 1050px;
+            margin: 60px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid;
+        }
+
+        .badge-cyan {
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .badge-purple {
+            background: rgba(157, 77, 255, 0.12);
+            color: var(--accent-purple);
+            border-color: rgba(157, 77, 255, 0.3);
+        }
+
+        .doc-header h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 40%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .doc-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .policy-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .policy-content {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 48px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .policy-content section {
+            margin-bottom: 46px;
+        }
+
+        .policy-content section:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-content h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            border-left: 3.5px solid var(--accent-audio);
+            padding-left: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-content h3 {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin: 24px 0 12px 0;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .policy-content p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .policy-content ul, .policy-content ol {
+            margin-left: 22px;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+        }
+
+        .policy-content ul li, .policy-content ol li {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            line-height: 1.65;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.9rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .matrix-table th {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+        }
+
+        .matrix-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .code-inline {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background-color: var(--bg-surface-elevated);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: #e2e8f0;
+            font-size: 0.84rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .highlight-box {
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 70%), var(--bg-surface-elevated);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 26px 0;
+        }
+
+        .highlight-box h4 {
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box ul {
+            margin-bottom: 0;
+            margin-left: 20px;
+        }
+
+        .highlight-box ul li {
+            color: #d1d5db;
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+        }
+
+        .exclusion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+            margin: 22px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .exclusion-item {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .policy-content {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+            .doc-header h1 {
+                font-size: 2.1rem;
+            }
+            .matrix-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .exclusion-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html">🎵 NEURON TS LABS</a>
+            <a class="btn-back" href="index.html">← Studio Terminal</a>
+        </div>
+    </nav>
+
+    <header class="doc-header">
+        <div class="badge-row">
+            <span class="doc-badge badge-cyan">⚡ 100% On-Device DSP Engine</span>
+            <span class="doc-badge badge-purple">🔒 Zero Cloud Media Transfers</span>
+            <span class="doc-badge badge-cyan">📋 Google Play Certified</span>
+        </div>
+        <h1>Privacy Policy for Media Tools 🛡️</h1>
+        <div class="doc-meta">
+            <span><strong>Application:</strong> Media Tools</span>
+            <span><strong>Package:</strong> <span class="code-inline">com.neurontslabs.mediatools</span></span>
+            <span><strong>Developer Entity:</strong> NEURON TS LABS</span>
+            <span><strong>Last Updated &amp; Effective Date:</strong> November 03, 2026</span>
+        </div>
+    </header>
+
+    <main class="policy-container">
+        <div class="policy-content">
+
+            <!-- TL;DR EXECUTIVE SUMMARY -->
+            <section id="summary">
+                <h2>✨ The Short Version (TL;DR)</h2>
+                <div class="highlight-box">
+                    <h4>🔒 Zero Data Collection Guarantee: 100% Local On-Device Execution</h4>
+                    <ul>
+                        <li>🎵 <strong>100% Local Processing:</strong> Every video-to-audio extraction, audio trimming, format conversion, volume boost, silence removal, and ID3 tag update executes strictly within your device's local memory and native media hardware pipelines.</li>
+                        <li>🚫 <strong>Zero Remote Uploads:</strong> We operate no intermediate cloud conversion servers. Your audio files, video files, waveforms, metadata, and exported tracks never leave your physical device.</li>
+                        <li>🛡️ <strong>Zero Tracking &amp; No Accounts:</strong> No registration, no login requirements, no analytics beacons, and no behavioral surveillance.</li>
+                        <li>📁 <strong>Transparent Public Storage:</strong> Converted audio is written directly to your public <span class="code-inline">Music/MediaTools/</span> directory, registered with Android's MediaScanner, and remains completely accessible even if you uninstall the app.</li>
+                        <li>📺 <strong>Media-Isolated Advertising:</strong> Non-intrusive Google AdMob ads support our free development model without ever accessing, scanning, or reading your media files.</li>
+                        <li>🧹 <strong>User Sovereignty &amp; Cache Purge:</strong> Wipe transient editing caches anytime with a single tap in Settings ("Clean Cache").</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 1. INTRODUCTION & CORE COMMITMENT -->
+            <section id="introduction">
+                <h2>1. 📌 Introduction &amp; Core Commitment</h2>
+                <p>Welcome to <strong>Media Tools</strong>, engineered and operated by <strong>NEURON TS LABS</strong> ("we", "us", or "our"), led by independent software architect <strong>Shaikh Tahir</strong>. We hold the privacy of our users in the highest regard.</p>
+                <p>This Privacy Policy explains how our application operates, how device permissions are utilized, and certifies our absolute commitment to user data privacy under Google Play Developer Program Policies, GDPR, CCPA/CPRA, and the Indian Digital Personal Data Protection Act (DPDP Act).</p>
+                
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Administrative Field</th>
+                            <th>Operational Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Application Name</td><td><strong>Media Tools</strong></td></tr>
+                        <tr><td>Android Package Identifier</td><td><span class="code-inline">com.neurontslabs.mediatools</span></td></tr>
+                        <tr><td>Developer Brand</td><td><strong>NEURON TS LABS</strong></td></tr>
+                        <tr><td>Lead Engineer</td><td><strong>Shaikh Tahir</strong></td></tr>
+                        <tr><td>Direct Privacy Contact</td><td><a href="mailto:shaikhtahir3162@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">shaikhtahir3162@gmail.com</a></td></tr>
+                        <tr><td>Web Repository</td><td><a href="https://shaikhtahir3162-bit.github.io" target="_blank" style="color: var(--accent-audio); text-decoration: none;">shaikhtahir3162-bit.github.io</a></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 2. LOCAL ON-DEVICE PROCESSING -->
+            <section id="processing">
+                <h2>2. ⚙️ 100% Local On-Device Processing</h2>
+                <p>All audio and video manipulation features in Media Tools run entirely within your device's local runtime using hardware-accelerated Android NDK, MediaCodec, and native Digital Signal Processing (DSP) pipelines:</p>
+
+                <ul>
+                    <li>🎬 <strong>Video to Audio Extraction:</strong> Demuxes and encodes audio streams directly from local video files into MP3, M4A, AAC, WAV, or FLAC without network transmission.</li>
+                    <li>✂️ <strong>Audio Cutter &amp; Trimmer:</strong> Trims and segments audio with millisecond waveform precision entirely in local random-access memory (RAM).</li>
+                    <li>🔄 <strong>Format &amp; Speed Converter:</strong> Modifies audio container formats, playback speeds, and pitch ratios 100% offline.</li>
+                    <li>🌊 <strong>Waveform Studio &amp; Visualizer:</strong> Computes PCM amplitude visual peaks directly from on-device decoders.</li>
+                    <li>🔔 <strong>System Tone Utility:</strong> Directly assigns custom edited audio to your local device ringtones, alarms, and notifications.</li>
+                    <li>🎚️ <strong>Audio Merger &amp; Joiner:</strong> Concatenates and stitches multiple audio tracks locally into a single cohesive output file.</li>
+                    <li>📢 <strong>Volume Booster:</strong> Applies digital signal processing (DSP) gain adjustments locally with zero-loss soft limiting.</li>
+                    <li>🤫 <strong>Silence Remover:</strong> Evaluates waveform noise floors and strips silent intervals without uploading audio.</li>
+                    <li>🏷️ <strong>Audio Tag &amp; ID3 Editor:</strong> Reads and embeds ID3 metadata (title, artist, album, genre, year, cover art) directly into the local file container header.</li>
+                </ul>
+
+                <p><strong>At no point during any of these operations does your media leave your device.</strong></p>
+            </section>
+
+            <!-- 3. PERMISSIONS TABLE -->
+            <section id="permissions">
+                <h2>3. 📱 Android Permissions &amp; Purpose</h2>
+                <p>Media Tools requests only the minimum essential operating system permissions required to perform user-initiated media actions:</p>
+
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Permission</th>
+                            <th>Android Versions</th>
+                            <th>Functional Operational Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">READ_MEDIA_AUDIO</span></td>
+                            <td>Android 13+ (API 33+)</td>
+                            <td>Allows you to select audio files from your device to cut, convert, boost, merge, or tag.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">READ_MEDIA_VIDEO</span></td>
+                            <td>Android 13+ (API 33+)</td>
+                            <td>Allows you to pick local video files for offline audio extraction.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">READ_EXTERNAL_STORAGE</span></td>
+                            <td>Android 12 &amp; below (API &le; 32)</td>
+                            <td>Allows reading existing audio and video files selected by the user on legacy OS builds.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">WRITE_EXTERNAL_STORAGE</span></td>
+                            <td>Android 9 &amp; below (API &le; 28)</td>
+                            <td>Allows saving newly created audio files into public storage (<span class="code-inline">Music/MediaTools</span>).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">WRITE_SETTINGS</span></td>
+                            <td>All Android versions <em>(Optional)</em></td>
+                            <td>Requested solely when you explicitly choose to set an audio track as your system Ringtone, Notification, or Alarm tone.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">MODIFY_AUDIO_SETTINGS</span></td>
+                            <td>All Android versions</td>
+                            <td>Manages local audio routing and volume levels during live in-app preview playback.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">INTERNET</span> &amp; <br><span class="code-inline">ACCESS_NETWORK_STATE</span></td>
+                            <td>All Android versions</td>
+                            <td>Used strictly for network connectivity diagnostics and displaying non-intrusive advertisements via standard Google Play Services. No media content is ever transmitted.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 4. NON-COLLECTION MANIFEST -->
+            <section id="non-collection">
+                <h2>4. 🚫 Explicit Data Non-Collection Manifest</h2>
+                <p>NEURON TS LABS enforces strict boundaries against harvesting private user information. We do <strong>NOT</strong> collect, read, monitor, or monetize any of the following:</p>
+
+                <div class="exclusion-grid">
+                    <div class="exclusion-item">👤 No Real Names or Profiles</div>
+                    <div class="exclusion-item">📧 No Email Registrations</div>
+                    <div class="exclusion-item">📞 No Phone Numbers or SMS</div>
+                    <div class="exclusion-item">📍 No GPS or Location Polling</div>
+                    <div class="exclusion-item">👥 No Contacts Book Access</div>
+                    <div class="exclusion-item">📷 No Camera Sensor Access</div>
+                    <div class="exclusion-item">🎙️ No Microphone Recording</div>
+                    <div class="exclusion-item">☁️ No Remote Audio/Video Uploads</div>
+                    <div class="exclusion-item">🆔 No Behavioral Fingerprinting</div>
+                    <div class="exclusion-item">🕵️ No Cross-App Trackers</div>
+                </div>
+            </section>
+
+            <!-- 5. STORAGE & CACHE MANAGEMENT -->
+            <section id="storage">
+                <h2>5. 💾 Storage, Exports &amp; Cache Management</h2>
+                <ul>
+                    <li>📂 <strong>Public Export Storage:</strong> All finalized exports are saved into your public media directory (<span class="code-inline">/storage/emulated/0/Music/MediaTools/</span>) and immediately registered with the Android system <span class="code-inline">MediaScanner</span>. Your files remain permanently accessible in your default File Manager, music players, and cloud backup systems even if you uninstall the application.</li>
+                    <li>🧹 <strong>Studio Cache Management:</strong> Temporary audio snippets, decoded PCM buffers, and intermediate files generated during editing are kept inside an isolated application cache. You can wipe this temporary cache at any time via the <strong>Settings screen ("Clean Cache")</strong> without affecting your exported files.</li>
+                </ul>
+            </section>
+
+            <!-- 6. THIRD-PARTY SERVICES & ADVERTISING -->
+            <section id="third-party">
+                <h2>6. 🌐 Third-Party Services &amp; Advertising</h2>
+                <p>Media Tools integrates standard Google libraries to maintain application distribution and keep the utility 100% free:</p>
+
+                <ul>
+                    <li><strong>Google Play Services:</strong> Provides core Android runtime compatibility, system library loading, and security services.</li>
+                    <li><strong>Google AdMob:</strong> May display non-intrusive banner or interstitial advertisements. These advertising frameworks may process anonymous, technical parameters (device model, display resolution, OS build, and coarse country IP) in accordance with the <a href="https://policies.google.com/privacy" target="_blank" style="color: var(--accent-cyan); text-decoration: none;">Google Privacy Policy</a>.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>🚫 Crucial Media Safeguard Guarantee</h4>
+                    <p>Google AdMob and Google Play Services <strong>never have access to your audio files, video files, waveform structures, track titles, or ID3 tags</strong>. All advertising frameworks operate in complete isolation from media processing threads.</p>
+                </div>
+            </section>
+
+            <!-- 7. CHILDREN'S PRIVACY -->
+            <section id="children">
+                <h2>7. 👶 Children’s Privacy (COPPA &amp; GDPR Compliance)</h2>
+                <p>Media Tools does not knowingly collect, request, or solicit personal identifiable information from children under the age of 13 (or under 16 in the European Union and UK). The application functions strictly as a client-side media utility suitable for general audiences.</p>
+                <p>All ad configurations strictly follow Google Play Family Policy guidelines. If a parent or guardian has reason to believe an inquiry has been submitted by a minor, contact us immediately for prompt erasure.</p>
+            </section>
+
+            <!-- 8. USER CONTROL & DATA RIGHTS -->
+            <section id="rights">
+                <h2>8. ⚖️ User Control &amp; Data Rights</h2>
+                <p>Under global privacy regulations (GDPR, CCPA/CPRA, DPDP Act), you possess absolute sovereignty over your files and usage:</p>
+
+                <ul>
+                    <li>❌ <strong>No Account Required:</strong> You never need to sign up, provide an email, or create an account to use the application.</li>
+                    <li>🗑️ <strong>Instant Local File Deletion:</strong> You can delete any converted audio or edited track at any moment through your device's built-in file manager or music player.</li>
+                    <li>🔒 <strong>Permission Revocation:</strong> You can revoke any permission granted to Media Tools at any time by navigating to: <em>Android Settings &gt; Apps &gt; Media Tools &gt; Permissions</em>.</li>
+                    <li>🆔 <strong>Advertising Identifier Reset:</strong> Reset or opt out of personalized ad tracking anytime via <em>Android Settings &gt; Google &gt; Ads</em>.</li>
+                </ul>
+            </section>
+
+            <!-- 9. GOOGLE PLAY DATA SAFETY -->
+            <section id="datasafety">
+                <h2>9. 📋 Google Play Data Safety Alignment</h2>
+                <p>This reference matrix accurately reflects the disclosures submitted to the Google Play Store Data Safety console:</p>
+
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Data Category</th>
+                            <th>Collected to Remote Server?</th>
+                            <th>Shared with 3rd Parties?</th>
+                            <th>Operational Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Audio Files &amp; Music</td>
+                            <td><strong>No</strong> (Processed 100% on-device)</td>
+                            <td><strong>No</strong></td>
+                            <td>Core Utility Functionality (Editing, Trimming, Tagging)</td>
+                        </tr>
+                        <tr>
+                            <td>Video Files</td>
+                            <td><strong>No</strong> (Processed 100% on-device)</td>
+                            <td><strong>No</strong></td>
+                            <td>Core Utility Functionality (Audio Extraction)</td>
+                        </tr>
+                        <tr>
+                            <td>Personal Information</td>
+                            <td><strong>No</strong></td>
+                            <td><strong>No</strong></td>
+                            <td>Not Collected</td>
+                        </tr>
+                        <tr>
+                            <td>Device Identifiers (GAID)</td>
+                            <td><strong>No</strong> (Processed locally by SDK)</td>
+                            <td>Shared with Google AdMob</td>
+                            <td>Advertising &amp; Basic Diagnostics</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 10. CHANGES & CONTACT -->
+            <section id="contact">
+                <h2>10. 📬 Policy Governance &amp; Contact</h2>
+                <p>We may periodically update this Privacy Policy to reflect operating system updates or legal standards. Revisions will be published on this page with an updated effective date.</p>
+                <p>If you have any questions, feedback, or concerns regarding this Privacy Policy or your privacy while using Media Tools, contact the developer directly:</p>
+
+                <ul>
+                    <li>👨‍💻 <strong>Developer Entity:</strong> NEURON TS LABS</li>
+                    <li>🛠️ <strong>Lead Engineer:</strong> Shaikh Tahir (Mohd Tahir Shaikh)</li>
+                    <li>📧 <strong>Official Email:</strong> <a href="mailto:shaikhtahir3162@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">shaikhtahir3162@gmail.com</a></li>
+                    <li>🌐 <strong>Portfolio Terminal:</strong> <a href="https://shaikhtahir3162-bit.github.io" target="_blank" style="color: var(--accent-audio); text-decoration: none;">shaikhtahir3162-bit.github.io</a></li>
+                    <li>📍 <strong>Location:</strong> Mumbai, Maharashtra, India</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
