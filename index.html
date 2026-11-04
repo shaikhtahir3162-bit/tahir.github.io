@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neuron TS Labs | Production-Grade Android Utilities & Games</title>
-    <meta name="description" content="High-performance, privacy-first Android applications and puzzle games engineering. Explore our portfolio and security documentation.">
+    <meta name="description" content="High-performance, privacy-first Android applications, audio engines, and puzzle games. Explore our portfolio and security documentation.">
     <style>
         :root {
             --bg-deep: #05070e;
@@ -14,6 +14,7 @@
             --accent-cyan: #00f2fe;
             --accent-green: #4ade80;
             --accent-wood: #f59e0b;
+            --accent-audio: #38bdf8;
             --text-primary: #f8fafc;
             --text-muted: #94a3b8;
             --border-glass: rgba(255, 255, 255, 0.1);
@@ -185,7 +186,6 @@
             perspective: 1200px;
         }
 
-        /* 3D Card Outer Perspective Shell */
         .card-3d-wrapper {
             position: relative;
             transform-style: preserve-3d;
@@ -217,7 +217,6 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
 
-        /* Glare effect across the 3D surface */
         .card-glare {
             position: absolute;
             top: 0;
@@ -236,7 +235,6 @@
             opacity: 1;
         }
 
-        /* Floating 3D Elements */
         .card-meta {
             display: flex;
             align-items: center;
@@ -304,6 +302,13 @@
             background: rgba(245, 158, 11, 0.12);
             border-color: rgba(245, 158, 11, 0.35);
             box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+
+        .tech-pill.audio-pill {
+            color: var(--accent-audio);
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.18);
         }
 
         .app-card h3 {
@@ -541,10 +546,10 @@
         <div class="header-container">
             <div class="status-badge">
                 <span class="pulse-dot"></span>
-                NEURON LABS PRODUCTION DEPLOYMENT
+                NEURON LABS PRODUCTION FLEET
             </div>
             <h1>Neuron TS Labs</h1>
-            <p>Engineering robust, hardware-optimized, and privacy-first Android systems and puzzle experiences. All core software operates with transparent, zero-cloud data models.</p>
+            <p>Engineering robust, hardware-optimized, and privacy-first Android systems, DSP engines, and puzzle experiences. All core software operates with transparent, zero-cloud data models.</p>
             <a class="btn-primary" href="#portfolio">Explore Architecture ↓</a>
         </div>
     </header>
@@ -555,19 +560,57 @@
             
             <div class="app-grid">
 
-                <!-- 1. Hearthwood Blocks -->
+                <!-- 1. Media Tools (NEW RELEASE) -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
                         <div class="card-meta">
-                            <div class="app-icon">
+                            <div class="app-icon" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35);">
+                                <img src="media-tools-icon.png" alt="Media Tools Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="icon-fallback" style="display:none;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18V5l12-2v13"></path>
+                                        <circle cx="6" cy="18" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
+                                        <circle cx="18" cy="16" r="3" fill="rgba(56, 189, 248, 0.25)"></circle>
+                                        <path d="M2 12h3M2 8h2M2 16h2"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <span class="tech-pill audio-pill">Audio & Video DSP</span>
+                        </div>
+                        <h3>Media Tools</h3>
+                        <p>Complete on-device audio studio and video extraction engine with waveform trimming, lossless MP3/FLAC conversion, and zero cloud uploads.</p>
+                        <ul class="feature-list">
+                            <li>100% Offline Video to Audio Extraction</li>
+                            <li>Millisecond Waveform Trimmer & Merger</li>
+                            <li>Volume Booster, Silence Stripper & Tag Editor</li>
+                        </ul>
+                        <div class="card-actions">
+                            <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.mediatools" target="_blank">Google Play</a>
+                            <a class="btn-action-primary" href="media-tools-privacy.html">Privacy Policy</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Hearthwood Blocks -->
+                <div class="card-3d-wrapper">
+                    <div class="app-card">
+                        <div class="card-glare"></div>
+                        <div class="card-meta">
+                            <div class="app-icon" style="background: #1c1109; border-color: rgba(245, 158, 11, 0.35);">
                                 <img src="hearthwood-blocks-icon.png" alt="Hearthwood Blocks Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="icon-fallback" style="display:none; background: #1c1109;">
+                                <div class="icon-fallback" style="display:none;">
                                     <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="10" y="10" width="36" height="36" rx="6" fill="#f59e0b"/>
-                                        <rect x="54" y="10" width="36" height="36" rx="6" fill="#d97706"/>
-                                        <rect x="10" y="54" width="36" height="36" rx="6" fill="#b45309"/>
-                                        <rect x="54" y="54" width="36" height="36" rx="6" fill="#f59e0b"/>
+                                        <rect width="100" height="100" rx="18" fill="#2d170c"/>
+                                        <rect x="30" y="10" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="30" y="32" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="30" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="52" y="54" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="30" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
+                                        <rect x="52" y="76" width="18" height="18" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="74" y="76" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="8" y="54" width="18" height="18" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                                        <rect x="8" y="76" width="18" height="18" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
                                     </svg>
                                 </div>
                             </div>
@@ -587,12 +630,12 @@
                     </div>
                 </div>
 
-                <!-- 2. Lite Video Compress & Upscale -->
+                <!-- 3. Lite Video Compress & Upscale -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
                         <div class="card-meta">
-                            <div class="app-icon">
+                            <div class="app-icon" style="background: rgba(74, 222, 128, 0.05); border-color: rgba(74, 222, 128, 0.25);">
                                 <img src="lite-video-compress-icon.png" alt="Lite Video Compress and Upscale Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div class="icon-fallback" style="display:none;">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -618,7 +661,7 @@
                     </div>
                 </div>
 
-                <!-- 3. WeatherGlow -->
+                <!-- 4. WeatherGlow -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -649,7 +692,7 @@
                     </div>
                 </div>
 
-                <!-- 4. Multi QR Scanner & Generator -->
+                <!-- 5. Multi QR Scanner & Generator -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -681,7 +724,7 @@
                     </div>
                 </div>
 
-                <!-- 5. VX Player -->
+                <!-- 6. VX Player -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -706,7 +749,7 @@
                     </div>
                 </div>
 
-                <!-- 6. TTS Expert -->
+                <!-- 7. TTS Expert -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -731,7 +774,7 @@
                     </div>
                 </div>
 
-                <!-- 7. Lite Photo Compressor -->
+                <!-- 8. Lite Photo Compressor -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -756,7 +799,7 @@
                     </div>
                 </div>
 
-                <!-- 8. FallGuard -->
+                <!-- 9. FallGuard -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -781,7 +824,7 @@
                     </div>
                 </div>
 
-                <!-- 9. SCI-CAL -->
+                <!-- 10. SCI-CAL -->
                 <div class="card-3d-wrapper">
                     <div class="app-card">
                         <div class="card-glare"></div>
@@ -820,7 +863,7 @@
                         <div class="commitments-grid">
                             <div class="commitment-item">
                                 <h4>Offline Data Architecture</h4>
-                                <p>Application databases and game boards are parsed and preserved in isolated device memories. No external server components are used.</p>
+                                <p>Application databases and audio pipelines are processed and preserved in isolated device memories. No external server components are used.</p>
                             </div>
                             <div class="commitment-item">
                                 <h4>Permission Minimization</h4>
@@ -863,14 +906,14 @@
         });
 
         const STAR_COUNT = 550;
-        const SPEED = 16; // Light-speed warp velocity
+        const SPEED = 16;
         const stars = [];
 
         const starColors = [
             'rgba(255, 255, 255, ',
             'rgba(0, 242, 254, ',
             'rgba(157, 77, 255, ',
-            'rgba(167, 139, 250, '
+            'rgba(56, 189, 248, '
         ];
 
         class Star {
@@ -952,13 +995,11 @@
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
 
-                // Max 18 degree tilt
                 const rotateX = ((y - centerY) / centerY) * -16;
                 const rotateY = ((x - centerX) / centerX) * 16;
 
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
 
-                // Update glare position
                 glare.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
                 glare.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
             });
