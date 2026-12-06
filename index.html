@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neuron TS Labs | Production-Grade Android Utilities & Games</title>
-    <meta name="description" content="High-performance, privacy-first Android applications, audio engines, and puzzle games. Explore our portfolio and security documentation.">
+    <meta name="description" content="High-performance, privacy-first Android applications, system utilities, audio engines, and puzzle games. Explore our portfolio and security documentation.">
     <style>
         :root {
             --bg-deep: #05070e;
@@ -13,6 +13,7 @@
             --accent-purple: #9d4dff;
             --accent-cyan: #00f2fe;
             --accent-green: #4ade80;
+            --accent-mint: #10b981;
             --accent-wood: #f59e0b;
             --accent-audio: #38bdf8;
             --text-primary: #f8fafc;
@@ -43,7 +44,7 @@
             position: relative;
         }
 
-        /* 🌌 Cosmic Warp Canvas */
+        /* Cosmic Warp Canvas */
         #galaxy-canvas {
             position: fixed;
             top: 0;
@@ -182,7 +183,7 @@
             perspective: 1200px;
         }
 
-        /* 🔄 Single Horizontal Spin Animation */
+        /* Single Horizontal Spin Animation */
         @keyframes singleHorizontalSpin {
             0% {
                 transform: rotateY(0deg);
@@ -267,6 +268,13 @@
             border-radius: 99px;
             border: 1px solid rgba(0, 242, 254, 0.3);
             box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .tech-pill.mint-pill {
+            color: var(--accent-mint);
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.18);
         }
 
         .tech-pill.green-pill {
@@ -517,7 +525,7 @@
 </head>
 <body>
 
-    <!-- 🌌 Warp-Speed Cosmic Canvas -->
+    <!-- Warp-Speed Cosmic Canvas -->
     <canvas id="galaxy-canvas"></canvas>
     <div class="nebula-overlay"></div>
 
@@ -539,7 +547,34 @@
             
             <div class="app-grid">
 
-                <!-- 1. Media Tools -->
+                <!-- 1. CrispCache: App Cache Cleaner (NEW RELEASE) -->
+                <div class="app-card">
+                    <div class="card-meta">
+                        <div class="app-icon" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35);">
+                            <img src="crispcache-icon.png" alt="CrispCache Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="icon-fallback" style="display:none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                    <circle cx="12" cy="12" r="4" fill="rgba(16, 185, 129, 0.25)"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="tech-pill mint-pill">Storage & Cache Utility</span>
+                    </div>
+                    <h3>CrispCache: App Cache Cleaner</h3>
+                    <p>Offline-first storage analyzer and 1-tap batch cache cleaner with zero internet permission, no trackers, and protected system app safeguards.</p>
+                    <ul class="feature-list">
+                        <li>Zero INTERNET Permission & Zero Ads/Trackers</li>
+                        <li>Per-App Cache Analyzer & Large Cache Queue</li>
+                        <li>User-Initiated 1-Tap Clean & App Protection</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.neurontslabs.crispcache" target="_blank" rel="noopener noreferrer">Google Play</a>
+                        <a class="btn-action-primary" href="crispcache-privacy.html">Privacy Policy</a>
+                    </div>
+                </div>
+
+                <!-- 2. Media Tools -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35);">
@@ -568,7 +603,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Hearthwood Blocks -->
+                <!-- 3. Hearthwood Blocks -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon" style="background: #1c1109; border-color: rgba(245, 158, 11, 0.35);">
@@ -603,7 +638,7 @@
                     </div>
                 </div>
 
-                <!-- 3. Lite Video Compress & Upscale -->
+                <!-- 4. Lite Video Compress & Upscale -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon" style="background: rgba(74, 222, 128, 0.05); border-color: rgba(74, 222, 128, 0.25);">
@@ -631,7 +666,7 @@
                     </div>
                 </div>
 
-                <!-- 4. WeatherGlow -->
+                <!-- 5. WeatherGlow -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -659,7 +694,7 @@
                     </div>
                 </div>
 
-                <!-- 5. Multi QR Scanner & Generator -->
+                <!-- 6. Multi QR Scanner & Generator -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -688,7 +723,7 @@
                     </div>
                 </div>
 
-                <!-- 6. VX Player -->
+                <!-- 7. VX Player -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -710,7 +745,7 @@
                     </div>
                 </div>
 
-                <!-- 7. TTS Expert -->
+                <!-- 8. TTS Expert -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -732,7 +767,7 @@
                     </div>
                 </div>
 
-                <!-- 8. Lite Photo Compressor -->
+                <!-- 9. Lite Photo Compressor -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -754,7 +789,7 @@
                     </div>
                 </div>
 
-                <!-- 9. FallGuard -->
+                <!-- 10. FallGuard -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -776,7 +811,7 @@
                     </div>
                 </div>
 
-                <!-- 10. SCI-CAL -->
+                <!-- 11. SCI-CAL -->
                 <div class="app-card">
                     <div class="card-meta">
                         <div class="app-icon">
@@ -930,10 +965,9 @@
 
         /* 2. TOUCH / CLICK SINGLE HORIZONTAL SPIN CONTROLLER */
         document.querySelectorAll('.app-card').forEach(card => {
-            // Trigger rotation only when tapping the card body, NOT when clicking links/buttons
             card.addEventListener('click', (e) => {
                 if (e.target.closest('a') || e.target.closest('.card-actions')) {
-                    return; // Allow links to navigate immediately
+                    return;
                 }
 
                 if (!card.classList.contains('spin-horizontal-once')) {
@@ -941,7 +975,6 @@
                 }
             });
 
-            // Remove class after animation finishes so it can be triggered on the next tap
             card.addEventListener('animationend', () => {
                 card.classList.remove('spin-horizontal-once');
             });
