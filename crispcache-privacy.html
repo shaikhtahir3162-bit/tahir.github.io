@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrispCache Privacy Policy | NEURON TS LABS</title>
+    <meta name="description" content="Official privacy policy and on-device data protection documentation for CrispCache: App Cache Cleaner Android utility.">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-surface: #111827;
+            --bg-surface-elevated: #1f2937;
+            --accent-purple: #9d4dff;
+            --accent-cyan: #00f2fe;
+            --accent-mint: #10b981;
+            --text-primary: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-glow: rgba(16, 185, 129, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px;
+        }
+
+        .nav-bar {
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 20px;
+        }
+
+        .nav-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .doc-header {
+            max-width: 1050px;
+            margin: 60px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid;
+        }
+
+        .badge-mint {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-mint);
+            border-color: rgba(16, 185, 129, 0.32);
+        }
+
+        .badge-cyan {
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .doc-header h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 40%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .doc-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .policy-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .policy-content {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 48px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .policy-content section {
+            margin-bottom: 44px;
+        }
+
+        .policy-content section:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-content h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            border-left: 3.5px solid var(--accent-mint);
+            padding-left: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-content h3 {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin: 24px 0 12px 0;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .policy-content p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .policy-content ul, .policy-content ol {
+            margin-left: 22px;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+        }
+
+        .policy-content ul li, .policy-content ol li {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            line-height: 1.65;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.9rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .matrix-table th {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+        }
+
+        .matrix-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .code-inline {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background-color: var(--bg-surface-elevated);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: #e2e8f0;
+            font-size: 0.84rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .highlight-box {
+            background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 70%), var(--bg-surface-elevated);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .highlight-box.cyan-box {
+            background: radial-gradient(circle at top left, rgba(0, 242, 254, 0.06), transparent 70%), var(--bg-surface-elevated);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+        }
+
+        .highlight-box h4 {
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box ul {
+            margin-bottom: 0;
+            margin-left: 20px;
+        }
+
+        .highlight-box ul li {
+            color: #d1d5db;
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+        }
+
+        @media (max-width: 768px) {
+            .policy-content {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+            .doc-header h1 {
+                font-size: 2.1rem;
+            }
+            .matrix-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html">🧹 NEURON TS LABS</a>
+            <a class="btn-back" href="index.html">← Studio Terminal</a>
+        </div>
+    </nav>
+
+    <header class="doc-header">
+        <div class="badge-row">
+            <span class="doc-badge badge-mint">🚫 Zero Internet Permission</span>
+            <span class="doc-badge badge-cyan">⚡ 100% On-Device Processing</span>
+            <span class="doc-badge badge-mint">🛡️ Google Play Compliant</span>
+        </div>
+        <h1>Privacy Policy for CrispCache 🛡️</h1>
+        <div class="doc-meta">
+            <span><strong>App Name:</strong> CrispCache: App Cache Cleaner</span>
+            <span><strong>Package Name:</strong> <span class="code-inline">com.neurontslabs.crispcache</span></span>
+            <span><strong>Developer:</strong> NEURON TS LABS</span>
+            <span><strong>Effective Date:</strong> December 6, 2026</span>
+        </div>
+    </header>
+
+    <main class="policy-container">
+        <div class="policy-content">
+
+            <!-- 1. OVERVIEW -->
+            <section id="overview">
+                <h2>👋 1. Overview &amp; Our Privacy Commitment</h2>
+                <p>Welcome to <strong>CrispCache</strong> ("we," "our," or "us"), developed by <strong>NEURON TS LABS</strong>. Your privacy is our top priority.</p>
+                <p>CrispCache is an <strong>offline-first Android utility</strong> designed to help you inspect app storage usage and clear app caches safely. <strong>CrispCache does NOT collect, store, sell, rent, upload, or share any of your personal data, installed app lists, storage metrics, or screen content with us or any third party.</strong></p>
+
+                <div class="highlight-box">
+                    <h4>🔒 Absolute Offline &amp; Zero-Collection Guarantees</h4>
+                    <ul>
+                        <li>✅ <strong>No Internet Permission:</strong> CrispCache does not request internet access (<span class="code-inline">INTERNET</span>). It is technically impossible for the app to transmit data over the network.</li>
+                        <li>✅ <strong>No Analytics or Tracking SDKs:</strong> We do not use third-party analytics, ad networks, or behavioral trackers.</li>
+                        <li>✅ <strong>100% On-Device Processing:</strong> Everything happens strictly locally on your Android device.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2. INFORMATION ACCESSED LOCALLY -->
+            <section id="local-access">
+                <h2>📦 2. Information Accessed Locally on Your Device</h2>
+                <p>To provide its core cache-cleaning and storage-analysis features, CrispCache accesses certain device information <strong>strictly on your device</strong> and only after your explicit consent or system permission grant:</p>
+
+                <h3>📱 A. Installed Applications (<span class="code-inline">QUERY_ALL_PACKAGES</span>)</h3>
+                <ul>
+                    <li><strong>What is accessed:</strong> App names, package identifiers, version names, system/user app status, and app icons.</li>
+                    <li><strong>Why it is needed:</strong> To display the <strong>App Analyzer</strong>, build your <strong>Clean Queue</strong>, and protect critical system, telephony, keyboard, and launcher apps from automated clearing.</li>
+                    <li><strong>Where it goes:</strong> Nowhere. It stays in your device's temporary memory while you use the app and is never transmitted off your device.</li>
+                    <li><strong>Your control:</strong> You can grant or revoke App List consent at any time inside <strong>CrispCache → Settings</strong>.</li>
+                </ul>
+
+                <h3>📊 B. App Storage &amp; Cache Summaries (<span class="code-inline">PACKAGE_USAGE_STATS</span>)</h3>
+                <ul>
+                    <li><strong>What is accessed:</strong> Per-app storage size summaries (<span class="code-inline">Cache</span>, <span class="code-inline">Data</span>, <span class="code-inline">Code</span>, and <span class="code-inline">Total</span> bytes) provided by Android's <span class="code-inline">StorageStatsManager</span>.</li>
+                    <li><strong>Why it is needed:</strong> To show accurate cache sizes, sort apps by cache size, power the <strong>Large Cache Queue</strong>, and calculate optional daily cache-size reminder notifications.</li>
+                    <li><strong>What we do NOT do:</strong> CrispCache does <strong>not</strong> track, read, or log your app-launch history, screen time, or behavioral usage patterns.</li>
+                    <li><strong>Your control:</strong> Usage Access is granted and revoked directly in <strong>Android Settings → Special app access → Usage access</strong>.</li>
+                </ul>
+
+                <h3>♿ C. Accessibility Service (<span class="code-inline">BIND_ACCESSIBILITY_SERVICE</span>)</h3>
+                <p>When you actively tap <strong>1-Tap Clean</strong> or <strong>Clean Selected</strong>, CrispCache's Accessibility Service reads visible UI labels, descriptions, and view IDs on Android's <strong>App Info → Storage</strong> settings screens solely to locate and tap <strong>"Clear cache"</strong> (and confirm system prompts if required).</p>
+
+                <div class="highlight-box cyan-box">
+                    <h4>🛡️ Strict Accessibility Service Safeguards</h4>
+                    <ul>
+                        <li>🤖 <strong>User-Initiated Only:</strong> Accessibility automation <strong>only</strong> runs when you explicitly start a cleanup.</li>
+                        <li>🛑 <strong>Instant Stop Control:</strong> You can <strong>Stop</strong> an active cleanup at any time (in-app, in Picture-in-Picture mode, or via system settings).</li>
+                        <li>🔒 <strong>Zero Screen Recording or Logging:</strong> Screen details are processed instantaneously in memory and are <strong>never logged, recorded, saved, or transmitted</strong>.</li>
+                        <li>🛡️ <strong>Automatic System Protection:</strong> Critical system apps, Google services, dialers, launchers, keyboards, and any apps you mark as <strong>Protected</strong> are automatically excluded.</li>
+                        <li>🔄 <strong>Full Revocation Control:</strong> You can disable or revoke Accessibility access anytime in <strong>Android Settings → Accessibility</strong> or <strong>CrispCache → Settings</strong>.</li>
+                    </ul>
+                </div>
+
+                <h3>🔔 D. Notifications (<span class="code-inline">POST_NOTIFICATIONS</span>) — Optional</h3>
+                <ul>
+                    <li><strong>What is used:</strong> Permission to post local notifications on Android 13+.</li>
+                    <li><strong>Why it is needed:</strong> Only if you opt in to <strong>Daily Cache Alerts</strong> (scheduled locally via Android <span class="code-inline">WorkManager</span>) to notify you when clearable cache exceeds your chosen threshold.</li>
+                    <li><strong>Your control:</strong> Off by default. You can enable, adjust thresholds, or disable alerts anytime in <strong>CrispCache → Settings</strong>.</li>
+                </ul>
+
+                <h3>📳 E. Vibration &amp; Screen Wake Lock (<span class="code-inline">VIBRATE</span>, <span class="code-inline">WAKE_LOCK</span>)</h3>
+                <ul>
+                    <li><strong><span class="code-inline">VIBRATE</span>:</strong> Provides optional subtle haptic feedback when a cache cleanup finishes (can be turned off in <strong>Settings</strong>).</li>
+                    <li><strong><span class="code-inline">WAKE_LOCK</span>:</strong> Temporarily keeps the screen awake while an active user-started cache cleanup runs so Android does not interrupt the process mid-batch. Released immediately when finished or stopped.</li>
+                </ul>
+
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Android Permission / API</th>
+                            <th>Functional Purpose</th>
+                            <th>Network Access</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">QUERY_ALL_PACKAGES</span></td>
+                            <td>Lists user/system apps in App Analyzer &amp; excludes critical system packages.</td>
+                            <td>None (No <span class="code-inline">INTERNET</span> permission)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">PACKAGE_USAGE_STATS</span></td>
+                            <td>Reads per-app cache/data byte totals via <span class="code-inline">StorageStatsManager</span>.</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">BIND_ACCESSIBILITY_SERVICE</span></td>
+                            <td>Automates tapping "Clear cache" on system App Info Storage screens when triggered by user.</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">POST_NOTIFICATIONS</span></td>
+                            <td>Delivers optional local daily cache-size reminder alerts via <span class="code-inline">WorkManager</span>.</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">VIBRATE</span> &amp; <span class="code-inline">WAKE_LOCK</span></td>
+                            <td>Completion haptic feedback and keeping the screen awake during active batch cleanups.</td>
+                            <td>None</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 3. LOCAL PREFERENCES & BACKUPS -->
+            <section id="storage-backups">
+                <h2>💾 3. Local Preferences, Storage &amp; Backups</h2>
+                <p>CrispCache stores your settings locally on your device using <strong>Android Jetpack DataStore</strong> and local preferences:</p>
+                <ul>
+                    <li>⚙️ <strong>App Preferences:</strong> Your UI settings (dark/light theme, Fast Mode, haptics, cache thresholds, daily alert preference, and user-protected package list).</li>
+                    <li>📉 <strong>Retained-Cache Baselines:</strong> Temporary retained-cache baselines and active batch state used to avoid repeatedly queuing OS-retained <span class="code-inline">code_cache</span> files.</li>
+                    <li>🚫 <strong>Cloud Backup Exclusion:</strong> Transient batch queues and device-specific retained-cache baselines are explicitly excluded from Android cloud backup and device-to-device transfer (<span class="code-inline">backup_rules.xml</span> &amp; <span class="code-inline">data_extraction_rules.xml</span>).</li>
+                    <li>🗑️ <strong>Data Deletion:</strong> Because no data is stored on external servers, uninstalling <strong>CrispCache</strong> or clearing its app storage in <strong>Android Settings</strong> permanently deletes all locally stored preferences.</li>
+                </ul>
+            </section>
+
+            <!-- 4. THIRD-PARTY SERVICES -->
+            <section id="third-party">
+                <h2>🤝 4. Third-Party Services &amp; Data Sharing</h2>
+                <ul>
+                    <li>🚫 <strong>Zero Data Sharing:</strong> We do not sell, trade, rent, or share any user data with third parties, advertisers, or data brokers.</li>
+                    <li>🚫 <strong>No Ads or External SDKs:</strong> CrispCache contains no third-party advertising networks or remote analytics trackers.</li>
+                    <li>📲 <strong>Google Play Services / Android OS:</strong> If you install CrispCache from Google Play, Google Play's own terms and privacy policy govern Play Store app delivery, updates, and system-level diagnostics outside of CrispCache.</li>
+                </ul>
+            </section>
+
+            <!-- 5. CHILDREN'S PRIVACY -->
+            <section id="children">
+                <h2>👶 5. Children's Privacy</h2>
+                <p>CrispCache is a general-purpose device utility and is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction). Because we do not collect any personal information from any user, we do not knowingly collect personal information from children.</p>
+            </section>
+
+            <!-- 6. YOUR PRIVACY RIGHTS -->
+            <section id="rights">
+                <h2>⚖️ 6. Your Privacy Rights (GDPR, CCPA &amp; Global Users)</h2>
+                <p>Depending on your region (including the EEA/UK under <strong>GDPR</strong> and California under <strong>CCPA/CPRA</strong>), you have rights regarding personal data—such as access, correction, deletion, and opting out of data sales.</p>
+                <p>Because <strong>CrispCache does not collect, store, or transmit any personal data off your device</strong>:</p>
+                <ul>
+                    <li>🎛️ You have full, direct control over all permissions and consents inside <strong>CrispCache → Settings</strong> and <strong>Android Settings</strong>.</li>
+                    <li>🗑️ You can erase all local app preferences at any time by clearing CrispCache's app data or uninstalling the app.</li>
+                </ul>
+            </section>
+
+            <!-- 7. SECURITY -->
+            <section id="security">
+                <h2>🔐 7. Security</h2>
+                <p>All operations are performed locally inside Android's application sandbox using official Android APIs (<span class="code-inline">StorageStatsManager</span>, <span class="code-inline">AccessibilityService</span>, <span class="code-inline">WorkManager</span>, and <span class="code-inline">Jetpack DataStore</span>). CrispCache never requests root access or broad "All Files Access" (<span class="code-inline">MANAGE_EXTERNAL_STORAGE</span>).</p>
+            </section>
+
+            <!-- 8. CHANGES TO THIS POLICY -->
+            <section id="changes">
+                <h2>🔄 8. Changes to This Privacy Policy</h2>
+                <p>We may update this Privacy Policy from time to time to reflect new features, Android platform updates, or legal requirements. Any updates will be posted on this page with an updated <strong>Effective Date</strong> at the top. Continued use of CrispCache after changes take effect constitutes acceptance of the updated policy.</p>
+            </section>
+
+            <!-- 9. CONTACT US -->
+            <section id="contact">
+                <h2>📬 9. Contact Us</h2>
+                <p>If you have any questions, concerns, or privacy requests regarding <strong>CrispCache</strong>, please contact us directly:</p>
+                <ul>
+                    <li>🏢 <strong>Developer:</strong> NEURON TS LABS (Mohd Tahir Shaikh)</li>
+                    <li>📧 <strong>Email:</strong> <a href="mailto:shaikhtahir3162@gmail.com" style="color: var(--accent-mint); text-decoration: none;">shaikhtahir3162@gmail.com</a></li>
+                    <li>📱 <strong>App:</strong> CrispCache (<span class="code-inline">com.neurontslabs.crispcache</span>)</li>
+                    <li>🌐 <strong>Portfolio Hub:</strong> <a href="https://shaikhtahir3162-bit.github.io" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none;">shaikhtahir3162-bit.github.io</a></li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
